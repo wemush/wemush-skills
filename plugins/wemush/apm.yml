@@ -1,5 +1,5 @@
 name: wemush
-version: 2.0.0
+version: 2.1.0
 description: WeMush skills and MCP connection for grow logging, specimens, research and WOLS 1.5.0 labels.
 author: Mark Beacom <m@beacom.dev>
 license: Apache-2.0

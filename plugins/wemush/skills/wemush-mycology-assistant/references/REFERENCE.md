@@ -1,6 +1,7 @@
 # WeMush MCP tool reference
 
-The 50 tools the public WeMush MCP server (`https://wemush.com/mcp`) offers every user.
+The 50 tools the public WeMush MCP server (`https://wemush.com/mcp`) offers every user,
+then 37 preview tools that are only enabled for some accounts so far.
 Parameters are summarized; the live input schema from `tools/list` is authoritative.
 Everything acts on the signed-in user's own data or their active organizations'.
 
@@ -112,6 +113,84 @@ PUBLIC projects need at least 5 participants before aggregates show.
   LIVE_SAMPLE, DRIED_SAMPLE, OTHER.
 - Project `status`: DRAFT, RECRUITING, IN_PROGRESS, COMPLETED, ARCHIVED, CANCELED.
 - Harvest `quality`: A_GRADE, B_GRADE, C_GRADE, REJECT, CONTAMINATED, UNKNOWN.
+
+## Preview tools
+
+These 37 tools are in preview. They are not enabled for every account yet and only
+appear in `tools/list` where they are. Names and behaviour may change before general
+release. If one is missing, tell the user it isn't available on their account yet.
+
+### Dashboard, forecasts and notifications (`wemush-grow-operations`)
+
+| Tool | | Scope | Key parameters |
+| --- | --- | --- | --- |
+| `get_my_dashboard` | R | `analytics:read` | `organizationId`, `taskLimit` ≤ 50 |
+| `get_upcoming_harvests` | R | `specimens:read` | `daysAhead` 1-90 (default 14), `actionType` |
+| `get_specimen_forecasts` | R | `specimens:read` | `specimenId` or `identificationCode` |
+| `list_my_notifications` | R | `profile:read` | `unreadOnly`, `category`, `priority`, `type`, `sinceDays`, `includeArchived`, paging |
+
+### Organization metrics (`wemush-grow-operations`)
+
+| Tool | | Scope | Key parameters |
+| --- | --- | --- | --- |
+| `get_production_goals` | R | `analytics:read`, PROFESSIONAL tier | `organizationId`, `status`, `limit` |
+| `get_lab_scoreboard` | R | `analytics:read` | `organizationId`, `days` (default 30) |
+| `get_contamination_analytics` | R | `analytics:read`, PROFESSIONAL tier | `days` (default 90), `includePatterns` |
+
+### Grow operations and environment (`wemush-grow-operations`)
+
+| Tool | | Scope | Key parameters |
+| --- | --- | --- | --- |
+| `list_my_grow_operations` | R | `specimens:read` | `status`, `limit` |
+| `get_grow_operation_forecast` | R | `analytics:read` | `operationId` |
+| `get_grow_bag_timeline` | R | `specimens:read` | `growBagId` or `trackingId` |
+| `get_grow_room_environment` | R | `specimens:read` | `growRoomId`, `hours` (default 24) |
+| `list_environmental_alerts` | R | `specimens:read` | `organizationId`, `mode` (active, history), `days`, `limit` |
+
+### Workflows (`wemush-workflows`, `specimens:read` / `specimens:write`)
+
+| Tool | | Key parameters |
+| --- | --- | --- |
+| `list_workflow_templates` | R | `category`, `search`, `limit`, `offset` |
+| `get_workflow_template` | R | `templateId` |
+| `list_my_workflow_instances` | R | `status`, `specimenId`, `due`, `includeSteps`, paging |
+| `start_workflow` | W | `templateId`; `specimenId`, `anchorDate`. Dry run |
+| `advance_workflow_step` | W | `workflowInstanceId`; `action` (complete, skip), `notes`, `expectedStepIndex`. Dry run |
+| `cancel_workflow_instance` | W | `workflowInstanceId`. Default dry run |
+| `reschedule_workflow_instance` | W | `workflowInstanceId`; `anchorDate`. Dry run |
+| `create_workflow_template` | W | `name`, `steps` (1-50) or `forkFromTemplateId`; `organizationId`. Dry run |
+| `revise_workflow_template` | W | `templateId`; `name`, `description`, `changeNotes`, `steps`. Dry run |
+| `publish_workflow_template_version` | W | `templateId` (a version id), `action` (publish, revert), `targetVersionId` for revert. Default dry run |
+
+### Check-ins and tracking templates (`wemush-workflows`)
+
+| Tool | | Key parameters |
+| --- | --- | --- |
+| `manage_checkin_schedule` | W | `action` (create, bulkCreate, update, disable); `specimenId` or `specimenIds` ≤ 100, `observationType`, `frequency`, `schedules` ≤ 10, `scheduleId`. Dry run |
+| `list_my_checkin_tasks` | R | `status` (pending, overdue), `limit` ≤ 100 |
+| `complete_checkin_task` | W | `taskId`; `action` (complete, skip), content, measurement, `imageUrl`. Dry run |
+| `list_tracking_templates` | R | `organizationId` |
+| `apply_tracking_template` | W | `templateId`, `specimenId`; `startOffsetHours`. Replaces timelapse settings. Dry run |
+
+### Creating specimens and catalog entries
+
+| Tool | | Key parameters |
+| --- | --- | --- |
+| `create_specimen` | W | `type`, `strainId`; `count` 1-25, `organizationId`, `visibility`, `status` (ACTIVE, PLANNED), name, dates, container, quantities. Dry run |
+| `create_strain` | W | `speciesId`, `name`; `visibility`, `organizationId`, `isHybrid`, `parentSpecies`, details. Dry run |
+| `propose_species` | W | `genusId`, `name` (epithet); details. Dry run |
+
+### Labels (`wemush-label-printing`, `specimens:read` / `specimens:write`)
+
+| Tool | | Key parameters |
+| --- | --- | --- |
+| `get_label_design_options` | R | |
+| `list_label_templates` | R | `kind` (system, personal, organization), `organizationId`, paging |
+| `get_label_template` | R | `templateId` |
+| `create_label_template` | W | `name`, `thermalPresetId` or `averyLayoutId`; `fields`, `qrPosition`, `qrFormat` (portal, compact, embedded), style, `standardId`, `scope`, `setAsDefault`. Dry run |
+| `update_label_template` | W | `templateId`; any of the create keys. Dry run |
+| `duplicate_label_template` | W | `templateId`; `name`, `scope`, `organizationId`. Dry run |
+| `get_label_print_links` | R | specimens, `parentSpecimenId` or `growOperationId` (+ `bagIds`); `layout` (roll, sheet), `size` or `sheet`, `copies` 1-3 |
 
 ## Prompts
 

@@ -1,11 +1,11 @@
 ---
 name: wemush-specimen-batches
-description: Use when someone wants to create child specimens from a WeMush parent (plate to jars, jars to bags), change or archive many specimens at once, put specimens into research experiment groups, or undo a bulk specimen change from the last 24 hours.
+description: Use when someone wants to register new root specimens (preview), create child specimens from a WeMush parent (plate to jars, jars to bags), change or archive many specimens at once, put specimens into research experiment groups, or undo a bulk specimen change from the last 24 hours.
 license: Apache-2.0
 compatibility: Needs the WeMush MCP server (https://wemush.com/mcp) with specimens:read and specimens:write; experiment groups also need research:write.
 metadata:
   author: wemush
-  version: "2.0.0"
+  version: "2.1.0"
   documentation: https://wemush.com/docs/mcp
 ---
 
@@ -14,6 +14,26 @@ metadata:
 Changes that touch many specimens in one call. Every tool here supports a dry run.
 Always preview, show the user the counts and any rejected specimens, and commit only
 after they agree. Keep the `operationId` from a committed call; it is the way back.
+
+## New root specimens (preview)
+
+> **Preview.** `create_specimen` is not enabled for every WeMush account yet and only
+> appears in `tools/list` where it is. If it is missing, tell the user it isn't
+> available on their account yet.
+
+`create_specimen` registers 1 to 25 new ROOT specimens with no parent: a spore print,
+a syringe, a purchased culture or a wild clone. For children of an existing specimen
+use `derive_specimens` instead.
+
+- Needs `type` and `strainId` (a catalog strain, the user's own, or one of their
+  organizations'). Find it with `search_strains`.
+- Optional `organizationId` (default: the user's first active organization, else
+  personal), `visibility` (PRIVATE by default), `name` (suffixed -001, -002 when
+  `count` is over 1), location, notes, dates, media recipe, container and quantities.
+- `status: "PLANNED"` pre-registers stock that hasn't arrived; move it to ACTIVE when
+  it does.
+- New specimens count against the user's tier limit. A dry run consumes no codes; each
+  committed call creates new specimens, so never resend it.
 
 ## Derive children from a parent
 

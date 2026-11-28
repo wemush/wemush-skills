@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Agent skills and the WeMush MCP connection for mushroom cultivation, specimen tracking, research projects and WOLS specimen labels.",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "plugins": [
     {

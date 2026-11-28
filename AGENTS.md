@@ -19,8 +19,10 @@ Claude Code, GitHub Copilot CLI and APM.
 
 ## Rules
 
-- Document only tools the public server returns to every user in `tools/list`. Admin
-  and preview tools stay out of this repo.
+- Document tools the public server (`/mcp`) returns in `tools/list`. Preview tools,
+  which only some accounts have, are fine but must be marked preview in every skill
+  and in `REFERENCE.md`, with the note that they may be missing from a user's list.
+  Admin server (`/mcp/admin`) tools stay out of this repo.
 - Tool names, parameters and limits must match the live server. When the server
   changes, update `REFERENCE.md` and the affected skill together.
 - WOLS guidance follows the released specification in `wemush/open-standard`; the

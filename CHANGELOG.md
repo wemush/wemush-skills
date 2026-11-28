@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.1.0 (2026-11-28)
+
+### Added
+
+- Preview skills `wemush-workflows`, `wemush-grow-operations` and
+  `wemush-label-printing`, covering the 37 preview tools on the WeMush MCP server:
+  workflows and template authoring, check-ins, tracking templates, the dashboard,
+  forecasts, production goals, lab and contamination metrics, grow operations, grow
+  rooms and alerts, notifications, label templates and print links.
+- `create_specimen` in `wemush-specimen-batches`, and `create_strain` and
+  `propose_species` in `wemush-mycology-assistant`, all marked preview.
+- A preview tools section in `REFERENCE.md`.
+
+### Changed
+
+- The assistant's routing table, scopes and tiers include the preview tools.
+- `wemush-wols-labels` points to `wemush-label-printing` for making labels.
+
 ## 2.0.0 (2026-11-28)
 
 ### Added
