@@ -1,0 +1,14 @@
+{
+  "name": "wemush",
+  "displayName": "WeMush",
+  "version": "2.0.0",
+  "description": "Skills and the WeMush MCP server connection for mushroom cultivation: daily grow logging, bulk specimen work with dry runs and undo, contamination triage and audits, harvests and yield comparison, citizen-science research projects, the strain and species catalog, and reading or verifying WOLS 1.5.0 specimen labels.",
+  "author": {
+    "name": "Mark Beacom",
+    "email": "m@beacom.dev"
+  },
+  "homepage": "https://wemush.com/docs/mcp",
+  "repository": "https://github.com/wemush/wemush-skills",
+  "license": "Apache-2.0",
+  "keywords": ["wemush", "mycology", "mushrooms", "cultivation", "specimens", "research", "mcp", "wols", "labels"]
+}

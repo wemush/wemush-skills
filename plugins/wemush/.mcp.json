@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wemush": {
+      "type": "http",
+      "url": "https://wemush.com/mcp"
+    }
+  }
+}

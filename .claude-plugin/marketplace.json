@@ -1,0 +1,20 @@
+{
+  "name": "wemush-skills",
+  "owner": {
+    "name": "WeMush",
+    "url": "https://wemush.com"
+  },
+  "metadata": {
+    "description": "Agent skills and the WeMush MCP connection for mushroom cultivation, specimen tracking, research projects and WOLS specimen labels.",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "wemush",
+      "source": "./plugins/wemush",
+      "description": "Work with WeMush from Claude Code, GitHub Copilot and APM: grow logging, bulk specimen work with undo, contamination triage, harvests, research projects and WOLS 1.5.0 labels.",
+      "category": "science",
+      "tags": ["mycology", "mushrooms", "cultivation", "research", "mcp", "wols", "labels"]
+    }
+  ]
+}

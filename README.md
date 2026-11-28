@@ -1,80 +1,98 @@
-# WeMush Agent Skills
+# WeMush Skills
 
-This repository contains Agent Skills for use with Claude and other AI assistants that support the [Agent Skills specification](https://agentskills.io).
+Agent skills and the WeMush MCP connection for Claude Code, GitHub Copilot and any
+agent that reads [Agent Skills](https://agentskills.io). They teach an agent how to
+work with [WeMush](https://wemush.com): mushroom cultivation, specimen tracking,
+citizen-science research and [WOLS 1.5.0](https://github.com/wemush/open-standard)
+specimen labels.
 
-## Available Skills
+## What's included
 
-### wemush-mycology-assistant
+One plugin, `wemush`, in [`plugins/wemush`](plugins/wemush):
 
-Guide mycology research workflows using WeMush's MCP server for specimen tracking, research projects, cultivation analytics, and strain catalog exploration.
+| Skill | For |
+| --- | --- |
+| [`wemush-mycology-assistant`](plugins/wemush/skills/wemush-mycology-assistant/SKILL.md) | Connecting, research projects, analytics, the catalog, and routing to the other skills |
+| [`wemush-grow-logging`](plugins/wemush/skills/wemush-grow-logging/SKILL.md) | Daily checks, readings, photos and stage changes on one or many specimens; fixing misfiled observations |
+| [`wemush-specimen-batches`](plugins/wemush/skills/wemush-specimen-batches/SKILL.md) | Deriving children, bulk updates and archives, experiment groups, 24-hour undo |
+| [`wemush-grow-health`](plugins/wemush/skills/wemush-grow-health/SKILL.md) | Specimen audits and contamination triage |
+| [`wemush-harvests`](plugins/wemush/skills/wemush-harvests/SKILL.md) | Harvest logging and yield or biological efficiency comparisons |
+| [`wemush-wols-labels`](plugins/wemush/skills/wemush-wols-labels/SKILL.md) | Decoding, checking and looking up WOLS 1.5.0 labels and QR codes |
 
-**Use when users ask about:**
+The plugin also ships [`.mcp.json`](plugins/wemush/.mcp.json), which connects the
+WeMush MCP server at `https://wemush.com/mcp`. The full tool list is in
+[`REFERENCE.md`](plugins/wemush/skills/wemush-mycology-assistant/references/REFERENCE.md).
 
-- Mushroom cultivation and research
-- Specimen tracking and management
-- Research project participation
-- Cultivation analytics and outcomes
-- Strain and species information
-
-## Installation
+## Install
 
 ### Claude Code
 
 ```bash
-# Add as a plugin marketplace (if hosted separately)
 /plugin marketplace add wemush/wemush-skills
-
-# Or install directly
-/plugin install wemush-mycology-assistant
+/plugin install wemush@wemush-skills
 ```
 
-### Claude.ai
+### GitHub Copilot CLI
 
-Upload the skill folder via Settings > Capabilities > Skills.
+```bash
+copilot plugin marketplace add wemush/wemush-skills
+copilot plugin install wemush@wemush-skills
+```
 
-### Manual
+### APM
 
-Copy the skill folder to your skills directory and configure your AI assistant to load it.
+```bash
+apm marketplace add wemush/wemush-skills
+apm install wemush@wemush-skills
+```
 
-## Prerequisites
+### VS Code with GitHub Copilot
 
-To use WeMush skills, you need:
-
-1. **WeMush Account**: Sign up at <https://wemush.com>
-2. **MCP Server Connection**: Configure the WeMush MCP server in your AI assistant
-3. **OAuth Authorization**: Grant appropriate scopes during authentication
-
-## MCP Server Configuration
-
-Add the WeMush MCP server to your Claude configuration:
+Copy the skill folders you want from `plugins/wemush/skills/` into your project's
+`.github/skills/`, or into `~/.copilot/skills/` for every project. Then add the server
+to `.vscode/mcp.json`:
 
 ```json
 {
-  "mcpServers": {
+  "servers": {
     "wemush": {
-      "url": "https://wemush.com/api/mcp/research/sse",
-      "transport": "sse"
+      "type": "http",
+      "url": "https://wemush.com/mcp"
     }
   }
 }
 ```
 
-## Documentation
+### Claude.ai and Claude Desktop
 
-- **Skill Reference**: See `wemush-mycology-assistant/SKILL.md`
-- **Tool Documentation**: See `wemush-mycology-assistant/references/REFERENCE.md`
-- **WeMush Docs**: <https://wemush.com/docs/claude-connector>
+Add WeMush as a custom connector with the URL `https://wemush.com/mcp`. Where your
+plan supports custom skills, upload a skill folder as a zip.
 
-## Support
+### Other agents
 
-- Email: <support@wemush.com>
-- Documentation: <https://wemush.com/docs/claude-connector>
+Copy the skill folders into the directory your agent reads skills from, and point its
+MCP client at `https://wemush.com/mcp` (Streamable HTTP). OAuth is discovered from
+`https://wemush.com/.well-known/oauth-protected-resource/mcp`.
+
+## Upgrading from 1.x
+
+- The skill moved from `wemush-mycology-assistant/` to
+  `plugins/wemush/skills/wemush-mycology-assistant/`. Update any copy or symlink.
+- The SSE endpoint `https://wemush.com/api/mcp/research/sse` is gone. Use
+  `https://wemush.com/mcp`.
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## Links
+
+- WeMush MCP docs: <https://wemush.com/docs/mcp>
+- Claude connector docs: <https://wemush.com/docs/claude-connector>
+- WOLS specification: <https://github.com/wemush/open-standard>
+- Label playground: <https://labels.wemush.com>
 - Status: <https://wemush.com/status>
+- Privacy: <https://wemush.com/privacy>
+- Support: <support@wemush.com>
 
 ## License
 
-Apache-2.0 - See [LICENSE](LICENSE) for details.
-
-## About WeMush
-
-WeMush is a decentralized mycology platform for mushroom cultivation management, specimen tracking, and collaborative research. Learn more at <https://wemush.com>.
+Apache 2.0. See [LICENSE](LICENSE).
