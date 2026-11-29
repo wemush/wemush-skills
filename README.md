@@ -18,6 +18,13 @@ One plugin, `wemush`, in [`plugins/wemush`](plugins/wemush):
 | [`wemush-grow-health`](plugins/wemush/skills/wemush-grow-health/SKILL.md) | Specimen audits and contamination triage |
 | [`wemush-harvests`](plugins/wemush/skills/wemush-harvests/SKILL.md) | Harvest logging and yield or biological efficiency comparisons |
 | [`wemush-wols-labels`](plugins/wemush/skills/wemush-wols-labels/SKILL.md) | Decoding, checking and looking up WOLS 1.5.0 labels and QR codes |
+| [`wemush-workflows`](plugins/wemush/skills/wemush-workflows/SKILL.md) | Cultivation workflows, check-in schedules and tracking templates (preview) |
+| [`wemush-grow-operations`](plugins/wemush/skills/wemush-grow-operations/SKILL.md) | Dashboard, forecasts, production goals, lab and contamination metrics, grow rooms and alerts (preview) |
+| [`wemush-label-printing`](plugins/wemush/skills/wemush-label-printing/SKILL.md) | Label templates and print links for specimens and grow bags (preview) |
+
+Skills marked preview cover tools that WeMush hasn't enabled for every account yet.
+They only show up in your tool list once your account has them, and they may change
+before general release.
 
 The plugin also ships [`.mcp.json`](plugins/wemush/.mcp.json), which connects the
 WeMush MCP server at `https://wemush.com/mcp`. The full tool list is in

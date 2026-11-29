@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Needs the WeMush MCP server (https://wemush.com/mcp) with specimens:write for harvests and specimens:read for comparisons.
 metadata:
   author: wemush
-  version: "2.0.0"
+  version: "2.1.0"
   documentation: https://wemush.com/docs/mcp
 ---
 

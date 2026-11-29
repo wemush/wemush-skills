@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Decoding needs no connection. Looking up the specimen needs the WeMush MCP server (https://wemush.com/mcp) with specimens:read.
 metadata:
   author: wemush
-  version: "2.0.0"
+  version: "2.1.0"
   documentation: https://github.com/wemush/open-standard/blob/main/SPECIFICATION.md
 ---
 
@@ -19,6 +19,8 @@ nearly all still validate, so never call an older label invalid just because of 
 
 Spec: <https://github.com/wemush/open-standard/blob/main/SPECIFICATION.md>. Rules in
 detail: [references/wols-1.5.md](references/wols-1.5.md).
+
+To design label templates or print new labels, use `wemush-label-printing`.
 
 ## 1. Tell the format apart
 
